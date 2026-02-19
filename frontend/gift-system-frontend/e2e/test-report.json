@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "total": 7,
+    "pass": 4,
+    "fail": 3
+  },
+  "results": [
+    {
+      "name": "访问登录页面",
+      "status": "pass",
+      "message": "页面加载成功",
+      "timestamp": "2026-02-17T10:51:51.521Z"
+    },
+    {
+      "name": "点击Logo显示表单",
+      "status": "pass",
+      "message": "表单元素全部可见",
+      "timestamp": "2026-02-17T10:51:56.659Z"
+    },
+    {
+      "name": "输入账号密码",
+      "status": "pass",
+      "message": "admin / admin123",
+      "timestamp": "2026-02-17T10:52:02.145Z"
+    },
+    {
+      "name": "点击登录按钮",
+      "status": "pass",
+      "message": "登录成功，跳转到: http://localhost:5173/#/",
+      "timestamp": "2026-02-17T10:52:07.545Z"
+    },
+    {
+      "name": "响应式 - iPhone SE",
+      "status": "fail",
+      "message": "Protocol error (Runtime.callFunctionOn): Target closed",
+      "timestamp": "2026-02-17T10:54:27.932Z"
+    },
+    {
+      "name": "响应式 - iPad竖屏",
+      "status": "fail",
+      "message": "Attempted to use detached Frame 'A14CE502F723E7EDBE075B52421EB6C2'.",
+      "timestamp": "2026-02-17T10:54:27.933Z"
+    },
+    {
+      "name": "响应式 - 桌面大屏",
+      "status": "fail",
+      "message": "Attempted to use detached Frame 'A14CE502F723E7EDBE075B52421EB6C2'.",
+      "timestamp": "2026-02-17T10:54:27.934Z"
+    }
+  ],
+  "timestamp": "2026-02-17T10:54:27.939Z"
+}

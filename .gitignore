@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 环境与敏感
+.env
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 媒体与临时
+media/
+staticfiles/
+temp_images/
+*.log
+
+# 数据文件（按需取消注释）
+# *.xls
+# *.xlsx
+# *.csv
+# data/
+
+# 前端构建（若前端在子目录单独管理可忽略）
+# frontend/gift-system-frontend/dist/
+# frontend/gift-system-frontend/node_modules/
+
+# 系统
+.DS_Store
+Thumbs.db

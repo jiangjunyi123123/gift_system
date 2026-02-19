@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 允许所有 HTTP 明文传输 -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
+

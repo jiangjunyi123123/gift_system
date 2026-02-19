@@ -1,0 +1,14 @@
+# 使用国内镜像，解决 crates.io 下载超时
+[source.crates-io]
+replace-with = "rsproxy"
+
+[source.rsproxy]
+registry = "sparse+https://rsproxy.cn/index/"
+
+# 可选：拉取 git 依赖时用国内镜像
+[net]
+git-fetch-with-cli = true
+
+# 超时与重试（单位秒）
+retry = 6
+timeout = 120

@@ -1,0 +1,699 @@
+/**
+ * 质感增强样式
+ * 包含：阴影系统、缓动曲线、微动效、精致细节
+ */
+
+/* ==================== CSS 变量系统 ==================== */
+:root {
+  /* === 阴影层级（四级 + 悬浮 + 内嵌） === */
+  --shadow-xs: 0 1px 2px rgba(240, 139, 169, 0.06),
+               0 1px 3px rgba(0, 0, 0, 0.04);
+  
+  --shadow-sm: 0 2px 4px rgba(240, 139, 169, 0.08),
+               0 4px 8px rgba(0, 0, 0, 0.06);
+  
+  --shadow-md: 0 4px 12px rgba(240, 139, 169, 0.12),
+               0 8px 24px rgba(0, 0, 0, 0.08);
+  
+  --shadow-lg: 0 12px 32px rgba(240, 139, 169, 0.16),
+               0 20px 48px rgba(0, 0, 0, 0.12);
+  
+  --shadow-hover: 0 8px 24px rgba(240, 139, 169, 0.18),
+                  0 16px 48px rgba(0, 0, 0, 0.12),
+                  0 0 0 1px rgba(240, 139, 169, 0.1) inset;
+  
+  --shadow-inset: inset 0 1px 3px rgba(140, 59, 79, 0.08),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.5);
+
+  /* === 缓动曲线 === */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* === 字号系统（1.2-1.25倍递增） === */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 15px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+
+  /* === 字重 === */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* === 行高 === */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* === 主题色（从现有提取） === */
+  --color-primary: #8c3b4f;
+  --color-primary-light: #f08ba9;
+  --color-primary-lighter: #ff9fb8;
+  --color-primary-bg: #fff0f4;
+  --color-primary-border: #ffe1ea;
+
+  /* === 香槟金 + 古铜金系列 === */
+  --champagne-gold: #d4a574;
+  --champagne-light: #e8c4a0;
+  --bronze-gold: #b8956a;
+  --deep-gold: #a67c52;
+  --antique-gold: #c9975b;
+  
+  /* === 薄荷绿系列（清新辅助色） === */
+  --mint-green: #98d8c8;
+  --mint-light: #b8e8d8;
+  --mint-pale: #d4f0ea;
+  --mint-bg: #edfaf7;
+  --seafoam: #7ececa;
+  --aqua-mist: #c8ebe5;
+  
+  /* === 三色和谐渐变 === */
+  --gradient-pink-mint: linear-gradient(135deg, #ff9fb8 0%, #f08ba9 30%, #98d8c8 70%, #7ececa 100%);
+  --gradient-mint-gold: linear-gradient(135deg, #b8e8d8 0%, #e8c4a0 50%, #d4a574 100%);
+  --gradient-tricolor: linear-gradient(135deg, #ff9fb8 0%, #98d8c8 50%, #e8c4a0 100%);
+  --gradient-mint-soft: linear-gradient(135deg, #edfaf7 0%, #d4f0ea 100%);
+  
+  /* === 金色渐变 === */
+  --gradient-gold: linear-gradient(135deg, #e8c4a0 0%, #d4a574 40%, #c9975b 70%, #b8956a 100%);
+  --gradient-gold-shine: linear-gradient(135deg, #f5d9b5 0%, #e8c4a0 30%, #d4a574 70%, #c9975b 100%);
+  --gradient-bronze: linear-gradient(135deg, #c9975b 0%, #b8956a 50%, #a67c52 100%);
+  
+  /* === 光效阴影 === */
+  --shadow-mint: 0 4px 16px rgba(152, 216, 200, 0.25), 0 0 20px rgba(126, 206, 202, 0.15);
+  --shadow-mint-soft: 0 2px 8px rgba(152, 216, 200, 0.15), 0 0 12px rgba(184, 232, 216, 0.1);
+  --glow-mint: drop-shadow(0 2px 8px rgba(152, 216, 200, 0.3)) drop-shadow(0 0 16px rgba(126, 206, 202, 0.2));
+  
+  /* === 金色光效 === */
+  --shadow-gold: 0 4px 16px rgba(212, 165, 116, 0.3), 0 0 24px rgba(201, 151, 91, 0.2);
+  --shadow-gold-intense: 0 6px 24px rgba(212, 165, 116, 0.4), 0 0 32px rgba(201, 151, 91, 0.3);
+  --glow-gold: drop-shadow(0 2px 8px rgba(212, 165, 116, 0.4)) drop-shadow(0 0 16px rgba(201, 151, 91, 0.25));
+
+  /* === 背景色 === */
+  --bg-page: #fff7f8;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #fffbfc;
+  --bg-glass: rgba(255, 255, 255, 0.7);
+
+  /* === 文字色 === */
+  --text-primary: #6e4250;
+  --text-secondary: #9a6b7a;
+  --text-muted: #9ca3af;
+
+  /* === 间距（4 的倍数） === */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+
+  /* === 圆角 === */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-pill: 999px;
+}
+
+/* ==================== 卡片增强 ==================== */
+
+/* 基础卡片 - 应用新阴影和过渡 */
+.card {
+  transition: box-shadow 0.3s var(--ease-smooth),
+              transform 0.3s var(--ease-smooth);
+}
+
+/* 移除卡片顶部高光（已在 app.css 中用花瓣装饰替代） */
+/* 移除卡片顶部高光（已在 app.css 中用花瓣装饰替代） */
+
+/* 可交互卡片悬浮效果 */
+.product-card:hover,
+.order-row-card:hover,
+.cart-card:hover,
+.home-tile:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* 统计卡片 - 更强阴影 */
+.stat-grid .card {
+  box-shadow: var(--shadow-md);
+}
+
+/* ==================== 按钮高级质感增强 ==================== */
+
+.adm-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 按钮按压效果 */
+.adm-button:active {
+  transform: scale(0.97) translateY(1px);
+  box-shadow: var(--shadow-xs);
+}
+
+/* 主按钮：粉金渐变与立体投影 */
+.adm-button-primary {
+  background: linear-gradient(135deg, #f08ba9 0%, #e8a896 50%, #e8c4a0 100%);
+  box-shadow: 
+    0 4px 12px rgba(240, 139, 169, 0.3), 
+    0 2px 4px rgba(0, 0, 0, 0.08), 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(212, 165, 116, 0.2);
+  border: none;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  filter: drop-shadow(0 1px 3px rgba(240, 139, 169, 0.2));
+  position: relative;
+  overflow: hidden;
+}
+
+/* 按钮三色光效（粉+绿+金） */
+.adm-button-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-tricolor);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.adm-button-primary:hover::before {
+  opacity: 0.3;
+}
+
+.adm-button-primary:active {
+  background: linear-gradient(135deg, #e87498 0%, #98d8c8 50%, #d4a574 100%);
+  box-shadow: 
+    0 2px 6px rgba(240, 139, 169, 0.25),
+    inset 0 2px 4px rgba(0, 0, 0, 0.15),
+    0 0 12px rgba(152, 216, 200, 0.2);
+}
+
+/* 重要按钮（VIP/高级功能） */
+.adm-button-gold,
+.btn-premium {
+  background: var(--gradient-gold-shine) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-gold) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.adm-button-gold::after,
+.btn-premium::after {
+  content: '✨';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.2);
+  }
+}
+
+/* 按钮水波纹效果 */
+.adm-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.4s, transform 0.6s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.adm-button:active::before {
+  opacity: 1;
+  transform: scale(1.5);
+}
+
+/* 按钮文字高光扫光效果 */
+.adm-button-primary::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.adm-button-primary:hover::after {
+  left: 100%;
+}
+
+/* ==================== 商品卡片增强 ==================== */
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-smooth);
+}
+
+/* 卡片点击反馈 */
+.product-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-xs);
+}
+
+/* 商品图片容器增强 */
+.product-thumb {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(240, 139, 169, 0.15);
+}
+
+/* 图片上的渐变遮罩（增加深度） */
+.product-thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(140, 59, 79, 0.02) 100%
+  );
+  pointer-events: none;
+}
+
+/* 图片 hover 缩放 */
+.product-thumb img {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.product-card:hover .product-thumb img {
+  transform: scale(1.08);
+}
+
+/* 商品卡片悬浮光效 */
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%) translateY(-100%);
+  transition: transform 0.8s var(--ease-out-expo);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-card:hover::before {
+  transform: translateX(0) translateY(0);
+}
+
+/* 确保内容在光效之上 */
+.product-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==================== 订单卡片增强 ==================== */
+
+.order-row-card {
+  transition: all 0.25s var(--ease-smooth);
+  box-shadow: var(--shadow-xs);
+}
+
+.order-row-card:active {
+  transform: scale(0.98);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== 输入框增强 ==================== */
+
+.adm-input-element,
+.adm-text-area-element {
+  box-shadow: var(--shadow-inset);
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.adm-input-element:focus,
+.adm-text-area-element:focus {
+  box-shadow: 
+    0 0 0 3px rgba(240, 139, 169, 0.12),
+    var(--shadow-inset);
+  outline: none;
+}
+
+/* 登录页输入框特殊处理 */
+.login-card-pink .adm-form .adm-list-item-content:focus-within {
+  box-shadow: 
+    0 4px 16px rgba(255, 182, 193, 0.15),
+    0 0 0 2px rgba(255, 182, 193, 0.3),
+    inset 0 1px 3px rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ==================== Tag/Pill 药丸增强 ==================== */
+
+.pill,
+.filter-chip {
+  background: linear-gradient(135deg, #fff5f8 0%, #ffe9f0 100%);
+  border: 1px solid rgba(240, 139, 169, 0.2);
+  box-shadow: 
+    0 1px 3px rgba(240, 139, 169, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.filter-chip:hover {
+  background: linear-gradient(135deg, #ffe9f0 0%, #ffd9e3 100%);
+  border-color: #f08ba9;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, #f08ba9 0%, #e87498 100%);
+  color: #ffffff;
+  box-shadow: 
+    0 2px 8px rgba(240, 139, 169, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border-color: transparent;
+}
+
+/* ==================== 骨架屏优化 ==================== */
+
+@keyframes shimmer-enhanced {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-block,
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(240, 139, 169, 0.06) 0%,
+    rgba(255, 182, 193, 0.12) 50%,
+    rgba(240, 139, 169, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer-enhanced 2s ease-in-out infinite;
+}
+
+/* ==================== 首页宫格增强 ==================== */
+
+.home-tile {
+  transition: all 0.3s var(--ease-smooth);
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-tile:active {
+  transform: scale(0.97);
+}
+
+/* 宫格 hover 光效 */
+.home-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(240, 139, 169, 0.1) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.home-tile:hover::before {
+  opacity: 1;
+}
+
+/* ==================== 浮层玻璃态 ==================== */
+
+.adm-popup-body {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: var(--shadow-lg);
+}
+
+.adm-modal-body {
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* ==================== NavBar 细节增强 ==================== */
+
+.adm-nav-bar {
+  box-shadow: 0 2px 8px rgba(240, 139, 169, 0.08);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* ==================== TabBar 增强 ==================== */
+
+.adm-tab-bar {
+  box-shadow: 0 -4px 16px rgba(240, 139, 169, 0.1);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+
+.adm-tab-bar-item {
+  transition: all 0.2s var(--ease-smooth);
+}
+
+.adm-tab-bar-item-active {
+  transform: translateY(-2px);
+}
+
+/* ==================== 图片预览增强 ==================== */
+
+.image-preview img {
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s var(--ease-smooth);
+}
+
+.image-preview-btn {
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s var(--ease-smooth);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.image-preview-btn:hover {
+  box-shadow: var(--shadow-md);
+  transform: scale(1.05);
+}
+
+.image-preview-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==================== 桌面端侧栏增强 ==================== */
+
+.desktop-nav-item {
+  transition: all 0.2s var(--ease-smooth);
+  position: relative;
+}
+
+.desktop-nav-item::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: var(--color-primary-light);
+  border-radius: 0 2px 2px 0;
+  transition: height 0.3s var(--ease-out-expo);
+}
+
+.desktop-nav-item.active::before {
+  height: 60%;
+}
+
+/* ==================== 搜索下拉增强 ==================== */
+
+.search-dropdown {
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+}
+
+.search-item {
+  transition: all 0.15s var(--ease-smooth);
+}
+
+.search-item:active {
+  transform: scale(0.98);
+}
+
+/* ==================== 购物车项增强 ==================== */
+
+.cart-card {
+  transition: all 0.2s var(--ease-smooth);
+  box-shadow: var(--shadow-xs);
+}
+
+.cart-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== 统计卡片数字动效（可选） ==================== */
+
+.stat-value {
+  transition: all 0.3s var(--ease-smooth);
+}
+
+.stat-grid .card:hover .stat-value {
+  transform: scale(1.05);
+  color: var(--color-primary-light);
+}
+
+/* ==================== 移动端优化 ==================== */
+
+@media (max-width: 1023px) {
+  /* 移动端减少动效强度，提升性能 */
+  .product-card::before,
+  .home-tile::before {
+    display: none;
+  }
+  
+  /* 移动端 hover 改为 active */
+  .product-card:hover,
+  .order-row-card:hover {
+    transform: none;
+  }
+}
+
+/* ==================== 桌面端增强 ==================== */
+
+@media (min-width: 1024px) {
+  /* 桌面端更强的阴影层次 */
+  .card {
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* 桌面端主按钮更立体 */
+  .adm-button-primary {
+    box-shadow: 
+      0 6px 16px rgba(240, 139, 169, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  
+  /* 桌面端鼠标光晕（可选 - 需要 JS 配合） */
+  .cursor-glow {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(240, 139, 169, 0.15) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: screen;
+    filter: blur(30px);
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  
+  body:hover .cursor-glow {
+    opacity: 1;
+  }
+}
+
+/* ==================== 品牌文字渐变优化 ==================== */
+
+.login-brand-center .login-title,
+.login-brand-center .login-subtitle {
+  background: linear-gradient(
+    135deg,
+    #f08ba9 0%,
+    #ff9fb8 30%,
+    #ffc4d6 60%,
+    #7fd4ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 2px rgba(240, 139, 169, 0.3));
+}
+
+/* ==================== 加载状态优化 ==================== */
+
+.empty-state {
+  transition: opacity 0.3s var(--ease-smooth);
+}
+
+/* ==================== 焦点可见性（无障碍） ==================== */
+
+*:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+button:focus-visible,
+.adm-button:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ==================== 平滑滚动 ==================== */
+
+* {
+  scroll-behavior: smooth;
+}
+
+/* ==================== 性能优化 ==================== */
+
+.product-thumb img,
+.order-thumb img,
+.cart-thumb img {
+  will-change: transform;
+}
+
+.product-card,
+.order-row-card,
+.home-tile {
+  will-change: transform, box-shadow;
+}

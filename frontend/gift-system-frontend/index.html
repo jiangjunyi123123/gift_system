@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="./favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>礼品销售系统</title>
+  </head>
+  <body>
+    <div id="root"><div style="padding:20px;text-align:center;color:#666;">加载中...</div></div>
+    <!-- 最先执行：全局错误捕获，白屏时至少能看到错误信息 -->
+    <script>
+      window.__showAppError = function(msg) {
+        var el = document.getElementById('app-error-overlay');
+        if (!el) {
+          el = document.createElement('div');
+          el.id = 'app-error-overlay';
+          el.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#b91c1c;padding:24px;font-size:14px;text-align:left;font-family:sans-serif;box-sizing:border-box;overflow:auto;';
+          document.body.appendChild(el);
+        }
+        el.innerHTML = '<div style="max-width:400px;"><strong>页面加载失败</strong><pre style="margin-top:12px;white-space:pre-wrap;word-break:break-all;background:#fef2f2;padding:12px;border-radius:8px;">' + (msg || '未知错误') + '</pre><p style="margin-top:12px;color:#666;">请尝试刷新页面；若仍失败，请清除浏览器缓存后重试</p><button onclick="location.reload()" style="margin-top:12px;padding:8px 16px;background:#dc2626;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;">刷新页面</button></div>';
+      };
+      window.addEventListener('error', function(e) {
+        window.__showAppError((e.message || '') + (e.filename ? '\n at ' + e.filename + ':' + (e.lineno || '') : ''));
+      });
+      window.addEventListener('unhandledrejection', function(e) {
+        var r = e.reason;
+        window.__showAppError('异步错误: ' + (r && (r.message || r.stack || r) || '未知'));
+      });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
